@@ -1,0 +1,60 @@
+/*
+ * Celadon Dark: a Typora theme, dark. The light one is celadon.css; both share celadon/base.css.
+ * Change colors in this file only; fonts and line width are at the top of celadon/base.css.
+ * https://github.com/Bearisbug/typora-theme-celadon (MIT License)
+ */
+@import "celadon/base.css";
+
+:root {
+  color-scheme: dark;
+  --mermaid-theme: dark;
+
+  /* Page and text: ink black with a hint of blue */
+  --bg-color: #15161b;
+  --text-color: #cdced6;
+  --celadon-heading: #e9eaf0;
+  --celadon-text-soft: #9b9da8;
+  --celadon-text-faint: #62646f;
+  --celadon-text-blur: #474952;
+
+  /* Surfaces and lines */
+  --celadon-surface: #1c1d23;
+  --celadon-sidebar: #111216;
+  --celadon-panel: #22232a;
+  --celadon-border: #2a2b33;
+  --celadon-border-strong: #3b3c46;
+  --celadon-tint: rgba(205, 206, 214, 0.08);
+  --celadon-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 8px rgba(0, 0, 0, 0.24), 0 12px 28px rgba(0, 0, 0, 0.36);
+
+  /* Accents */
+  --primary-color: #6cccba;
+  --select-text-bg-color: #234440;
+  --celadon-mark: rgba(223, 187, 130, 0.22);
+  --celadon-search-hit: rgba(223, 187, 130, 0.3);
+  --celadon-code-inline: #d7b1a1;
+
+  /* Hues: alerts use them directly, syntax highlighting picks from them below.
+     All but slate sit near OKLCH lightness 0.80 and chroma 0.07 to 0.085. Keep to those two numbers
+     when changing a hue and none of them will stand out from the rest */
+  --celadon-red: #e9a399;
+  --celadon-orange: #e6b285;
+  --celadon-amber: #dfbb82;
+  --celadon-ochre: #d6c390;
+  --celadon-green: #94cda7;
+  --celadon-teal: #86cec1;
+  --celadon-blue: #98c2f0;
+  --celadon-slate: #aab9ce;
+  --celadon-violet: #c6b2ed;
+  --celadon-comment: #83868e;
+
+  /* Syntax roles: which hue each kind of token gets */
+  --celadon-syn-keyword: var(--celadon-violet);
+  --celadon-syn-string: var(--celadon-teal);
+  --celadon-syn-regex: var(--celadon-orange);
+  --celadon-syn-number: var(--celadon-orange);
+  --celadon-syn-function: var(--celadon-blue);
+  --celadon-syn-type: var(--celadon-ochre);
+  --celadon-syn-property: var(--celadon-slate);
+  --celadon-syn-attr: var(--celadon-ochre);
+  --celadon-syn-meta: var(--celadon-ochre);
+}

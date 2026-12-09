@@ -1,13 +1,13 @@
 ---
-title: Mist
+title: Celadon
 tags: [typora, theme, markdown, typography]
 ---
 
-# Mist
+# Celadon
 
-Mist is a **calm** theme for *long-form writing* and technical notes in [Typora](https://typora.io). It replaces ~~heavy chrome~~ with ==subtle contrast==, keeps `inline_code` legible alongside prose, supports keyboard hints like <kbd>⌘</kbd> + <kbd>K</kbd>, and leaves room for footnotes[^1].
+Celadon is a **calm** theme for *long-form writing* and technical notes in [Typora](https://typora.io). It replaces ~~heavy chrome~~ with ==subtle contrast==, keeps `inline_code` legible alongside prose, supports keyboard hints like <kbd>⌘</kbd> + <kbd>K</kbd>, and leaves room for footnotes[^1].
 
-这套主题兼顾中文与英文混排，正文行宽默认设为 860px，导出 PDF 时基准字号为 14px。段落里夹入 `OKLCH` 色彩空间、版本号 7.9 或路径 `mist/base.css` 时，字重和基线都能自然对齐，不依赖多余装饰。
+这套主题兼顾中文与英文混排，正文行宽默认设为 860px，导出 PDF 时基准字号为 14px。段落里夹入 `OKLCH` 色彩空间、版本号 7.9 或路径 `celadon/base.css` 时，字重和基线都能自然对齐，不依赖多余装饰。
 
 [toc]
 
@@ -28,14 +28,14 @@ Mist is a **calm** theme for *long-form writing* and technical notes in [Typora]
 > — Edsger W. Dijkstra
 
 - Light paper and dark ink surfaces
-  - Neutral mist-gray background in light mode
+  - Neutral gray-white background in light mode
   - 深色模式下使用偏蓝墨黑底色
 - Hairline horizontal dividers
-- 系统字体正文搭配等宽代码字体
+- 正文用 Times New Roman 配宋体，代码用等宽字体
 
 1. Download the release archive and open the Typora theme folder.
-2. 复制 `mist.css`、`mist-dark.css` 和 `mist` 文件夹到主题目录。
-3. Restart Typora and choose Mist or Mist Dark from the menu.
+2. 复制 `celadon.css`、`celadon-dark.css` 和 `celadon` 文件夹到主题目录。
+3. Restart Typora and choose Celadon or Celadon Dark from the menu.
 
 - [x] Verify body text contrast against WCAG AA (4.5:1)
 - [ ] 在真实 Windows 机器上检查 unibody 窗口标题栏
@@ -48,19 +48,19 @@ Mist is a **calm** theme for *long-form writing* and technical notes in [Typora]
 | 索引汇总 | zh-CN | 代码与表格 | 48,920 |
 
 > [!NOTE]
-> Body text uses system fonts so paragraphs match native UI rendering on each platform.
+> Body text is set in Times New Roman, with Songti for Chinese; code blocks use Maple Mono.
 
 > [!TIP]
 > 在本机安装 Maple Mono NF CN 后，代码块里的中英文会按 2:1 宽度对齐。
 
 > [!IMPORTANT]
-> Copy `mist.css`, `mist-dark.css`, and the `mist` folder together into the theme directory.
+> Copy `celadon.css`, `celadon-dark.css`, and the `celadon` folder together into the theme directory.
 
 > [!WARNING]
 > 导出 HTML 时 Typora 会移除主题自带字体声明，代码字体取决于读者本机环境。
 
 > [!CAUTION]
-> Editing `mist/base.css` directly affects both Mist and Mist Dark at the same time.
+> Editing `celadon/base.css` directly affects both Celadon and Celadon Dark at the same time.
 
 ---
 
@@ -93,21 +93,21 @@ def mean_score(values: list[float], floor: float = 0.0) -> float:
 ```css
 /* Base measure and hairline divider */
 :root {
-  --mist-measure: 860px;
+  --celadon-measure: 860px;
   --monospace: "Maple Mono", monospace;
 }
 
 hr {
   height: 1px;
   border: 0;
-  background-color: var(--mist-border);
+  background-color: var(--celadon-border);
 }
 ```
 
 ```json
 {
-  "name": "mist",
-  "variants": ["Mist", "Mist Dark"],
+  "name": "celadon",
+  "variants": ["Celadon", "Celadon Dark"],
   "measurePx": 860,
   "printFontSizePx": 14,
   "bundledFont": {
@@ -123,7 +123,7 @@ hr {
 # 检查主题目录里必需的三个文件与目录
 check_bundle() {
   local dir="${1:-.}"
-  for item in mist.css mist-dark.css mist; do
+  for item in celadon.css celadon-dark.css celadon; do
     if [ ! -e "${dir}/${item}" ]; then
       printf "missing: %s\n" "$item" >&2
       return 1
@@ -147,13 +147,13 @@ impl LineBudget {
 ```
 
 ```diff
---- a/mist/base.css
-+++ b/mist/base.css
+--- a/celadon/base.css
++++ b/celadon/base.css
 @@ -12,4 +12,4 @@
  :root {
--  --mist-measure: 820px;
-+  --mist-measure: 860px;
-   --mist-print-size: 14px;
+-  --celadon-measure: 820px;
++  --celadon-measure: 860px;
+   --celadon-print-size: 14px;
  }
 ```
 
@@ -168,7 +168,7 @@ $$
 ```mermaid
 graph LR
   A[Markdown] --> B[Typora Editor]
-  B --> C[Mist CSS]
+  B --> C[Celadon CSS]
   C --> D[PDF Export]
   C --> E[HTML Export]
 ```

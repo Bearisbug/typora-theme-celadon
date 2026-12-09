@@ -1,0 +1,57 @@
+/*
+ * Celadon: a Typora theme, light. The dark one is celadon-dark.css; both share celadon/base.css.
+ * Change colors in this file only; fonts and line width are at the top of celadon/base.css.
+ * https://github.com/Bearisbug/typora-theme-celadon (MIT License)
+ */
+@import "celadon/base.css";
+
+:root {
+  color-scheme: light;
+
+  /* Page and text */
+  --bg-color: #f6f7f6;
+  --text-color: #2b2f2d;
+  --celadon-heading: #1c1f1e;
+  --celadon-text-soft: #5f6562;
+  --celadon-text-faint: #8f9592;
+  --celadon-text-blur: #bcc1be;
+
+  /* Surfaces and lines */
+  --celadon-surface: #eef0ee;
+  --celadon-sidebar: #f0f2f0;
+  --celadon-panel: #fcfdfc;
+  --celadon-border: #dfe2df;
+  --celadon-border-strong: #c9cdc9;
+  --celadon-tint: rgba(43, 47, 45, 0.06);
+  --celadon-shadow: 0 1px 2px rgba(43, 47, 45, 0.05), 0 4px 8px rgba(43, 47, 45, 0.04), 0 12px 28px rgba(43, 47, 45, 0.07);
+
+  /* Accents */
+  --primary-color: #24766b;
+  --select-text-bg-color: #cfe5de;
+  --celadon-mark: #f8e9a6;
+  --celadon-search-hit: rgba(240, 180, 90, 0.35);
+  --celadon-code-inline: #9a4636;
+
+  /* Hues: alerts use them directly, syntax highlighting picks from them below */
+  --celadon-red: #ad463c;
+  --celadon-orange: #a8542a;
+  --celadon-amber: #96570f;
+  --celadon-ochre: #7f5d0e;
+  --celadon-green: #48702a;
+  --celadon-teal: #17737a;
+  --celadon-blue: #2b68a6;
+  --celadon-slate: #476584;
+  --celadon-violet: #765a8f;
+  --celadon-comment: #656d69;
+
+  /* Syntax roles: which hue each kind of token gets */
+  --celadon-syn-keyword: var(--celadon-red);
+  --celadon-syn-string: var(--celadon-green);
+  --celadon-syn-regex: var(--celadon-orange);
+  --celadon-syn-number: var(--celadon-amber);
+  --celadon-syn-function: var(--celadon-blue);
+  --celadon-syn-type: var(--celadon-teal);
+  --celadon-syn-property: var(--celadon-slate);
+  --celadon-syn-attr: var(--celadon-ochre);
+  --celadon-syn-meta: var(--celadon-violet);
+}

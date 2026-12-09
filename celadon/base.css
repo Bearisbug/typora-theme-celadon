@@ -1,5 +1,5 @@
 /*
- * Mist: layout and every rule, shared by mist.css and mist-dark.css.
+ * Celadon: layout and every rule, shared by celadon.css and celadon-dark.css.
  * No color literals here. Every color comes from the variables in the two palette files.
  */
 
@@ -38,48 +38,50 @@
 }
 
 :root {
-  /* Fonts and line width: these three are the ones to change */
-  --mist-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  /* Fonts and line width: these four are the ones to change.
+     Body: Times New Roman for Latin, Songti for Chinese (Songti SC on macOS, SimSun on Windows) */
+  --celadon-font-body: "Times New Roman", Times, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+  --celadon-font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   --monospace: "Maple Mono NF CN", "Maple Mono CN", "Maple Mono", "JetBrains Mono", "SF Mono", ui-monospace, Menlo, "Cascadia Mono", Consolas, "DejaVu Sans Mono", "PingFang SC", "Microsoft YaHei", "Noto Sans Mono CJK SC", monospace;
-  --mist-measure: 860px;
+  --celadon-measure: 860px;
 
   /* Hairline width: half a CSS pixel on high-density screens, which is one device pixel */
-  --mist-hairline: 1px;
+  --celadon-hairline: 1px;
 
-  --mist-accent-soft: color-mix(in oklab, var(--primary-color) 14%, transparent);
-  --mist-accent-line: color-mix(in oklab, var(--primary-color) 42%, transparent);
+  --celadon-accent-soft: color-mix(in oklab, var(--primary-color) 14%, transparent);
+  --celadon-accent-line: color-mix(in oklab, var(--primary-color) 42%, transparent);
 
   /* Variables read by Typora's own controls */
-  --side-bar-bg-color: var(--mist-sidebar);
-  --control-text-color: var(--mist-text-soft);
+  --side-bar-bg-color: var(--celadon-sidebar);
+  --control-text-color: var(--celadon-text-soft);
   --control-text-hover-color: var(--text-color);
-  --md-char-color: var(--mist-text-faint);
-  --heading-char-color: var(--mist-text-faint);
-  --meta-content-color: var(--mist-slate);
-  --blur-text-color: var(--mist-text-blur);
-  --border-color: var(--mist-border);
-  --table-border-color: var(--mist-border);
-  --panel-border-color: var(--mist-border-strong);
-  --window-border: 1px solid var(--mist-border);
-  --active-file-bg-color: var(--mist-tint);
+  --md-char-color: var(--celadon-text-faint);
+  --heading-char-color: var(--celadon-text-faint);
+  --meta-content-color: var(--celadon-slate);
+  --blur-text-color: var(--celadon-text-blur);
+  --border-color: var(--celadon-border);
+  --table-border-color: var(--celadon-border);
+  --panel-border-color: var(--celadon-border-strong);
+  --window-border: 1px solid var(--celadon-border);
+  --active-file-bg-color: var(--celadon-tint);
   --active-file-text-color: var(--text-color);
   --active-file-border-color: var(--primary-color);
-  --item-hover-bg-color: var(--mist-tint);
+  --item-hover-bg-color: var(--celadon-tint);
   --item-hover-text-color: var(--text-color);
-  --active-toggle-btn-color: var(--mist-border-strong);
-  --drag-placeholder-color: var(--mist-border-strong);
-  --color-popover-bg-color: var(--mist-panel);
-  --rawblock-edit-panel-bd: var(--mist-surface);
+  --active-toggle-btn-color: var(--celadon-border-strong);
+  --drag-placeholder-color: var(--celadon-border-strong);
+  --color-popover-bg-color: var(--celadon-panel);
+  --rawblock-edit-panel-bd: var(--celadon-surface);
   --search-select-bg-color: var(--primary-color);
   --search-select-text-color: var(--bg-color);
-  --focus-ring-color: var(--mist-accent-line);
+  --focus-ring-color: var(--celadon-accent-line);
   --primary-btn-border-color: var(--primary-color);
   --primary-btn-text-color: var(--bg-color);
 }
 
 @media (min-resolution: 2dppx) {
   :root {
-    --mist-hairline: 0.5px;
+    --celadon-hairline: 0.5px;
   }
 }
 
@@ -90,11 +92,13 @@ html {
 }
 
 body {
-  font-family: var(--mist-font-body);
+  font-family: var(--celadon-font-ui);
 }
 
 #write {
-  max-width: var(--mist-measure);
+  max-width: var(--celadon-measure);
+  font-family: var(--celadon-font-body);
+  font-size: 1.0625rem;
   padding: 40px 48px 120px;
   line-height: 1.75;
   caret-color: var(--primary-color);
@@ -123,7 +127,7 @@ body {
   margin: 1.9em 0 0.75em;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--mist-heading);
+  color: var(--celadon-heading);
 }
 
 #write h1 {
@@ -135,7 +139,7 @@ body {
 #write h2 {
   padding-bottom: 0.3em;
   font-size: 1.5rem;
-  box-shadow: inset 0 calc(-1 * var(--mist-hairline)) 0 var(--mist-border);
+  box-shadow: inset 0 calc(-1 * var(--celadon-hairline)) 0 var(--celadon-border);
 }
 
 #write h3 {
@@ -152,7 +156,7 @@ body {
 
 #write h6 {
   font-size: 0.9rem;
-  color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
 }
 
 /* ---------- Inline ---------- */
@@ -161,7 +165,7 @@ body {
   color: var(--primary-color);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: var(--mist-accent-line);
+  text-decoration-color: var(--celadon-accent-line);
   text-underline-offset: 0.22em;
 }
 
@@ -171,17 +175,17 @@ body {
 
 #write strong {
   font-weight: 600;
-  color: var(--mist-heading);
+  color: var(--celadon-heading);
 }
 
 #write del {
-  color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
 }
 
 #write mark {
   padding: 0.05em 0.2em;
   color: inherit;
-  background: var(--mist-mark);
+  background: var(--celadon-mark);
   border-radius: 3px;
 }
 
@@ -194,9 +198,9 @@ body {
   margin: 0 0.1em;
   padding: 0.15em 0.4em;
   font-family: var(--monospace);
-  font-size: 0.875em;
-  color: var(--mist-code-inline);
-  background: var(--mist-tint);
+  font-size: 0.84em;
+  color: var(--celadon-code-inline);
+  background: var(--celadon-tint);
   border-radius: 5px;
 }
 
@@ -205,17 +209,17 @@ body {
   font-family: var(--monospace);
   font-size: 0.8em;
   color: var(--text-color);
-  background: var(--mist-surface);
+  background: var(--celadon-surface);
   border: 0;
   border-radius: 5px;
-  box-shadow: inset 0 0 0 var(--mist-hairline) var(--mist-border-strong), 0 1px 0 var(--mist-border-strong);
+  box-shadow: inset 0 0 0 var(--celadon-hairline) var(--celadon-border-strong), 0 1px 0 var(--celadon-border-strong);
 }
 
 #write sup.md-footnote {
   padding: 0.1em 0.45em;
   font-size: 0.72em;
   color: var(--primary-color);
-  background: var(--mist-tint);
+  background: var(--celadon-tint);
   border-radius: 4px;
 }
 
@@ -224,16 +228,16 @@ body {
 }
 
 .md-image > .md-meta {
-  color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
 }
 
 .md-comment {
-  color: var(--mist-comment);
+  color: var(--celadon-comment);
   opacity: 1;
 }
 
 .md-inline-math script {
-  color: var(--mist-violet);
+  color: var(--celadon-violet);
 }
 
 /* ---------- Blocks ---------- */
@@ -241,8 +245,8 @@ body {
 #write blockquote {
   margin: 1.1em 0;
   padding: 0.15em 0 0.15em 1.1em;
-  color: var(--mist-text-soft);
-  border-left: 3px solid var(--mist-accent-line);
+  color: var(--celadon-text-soft);
+  border-left: 3px solid var(--celadon-accent-line);
 }
 
 #write ul,
@@ -251,13 +255,13 @@ body {
 }
 
 #write li::marker {
-  color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
 }
 
 #write hr {
-  height: var(--mist-hairline);
+  height: var(--celadon-hairline);
   margin: 2.4em 0;
-  background: var(--mist-border-strong);
+  background: var(--celadon-border-strong);
   border: 0;
 }
 
@@ -268,7 +272,7 @@ body {
   height: 1.05em;
   margin: 0.35em 0 0 -1.55em;
   background: transparent;
-  border: 1.5px solid var(--mist-text-soft);
+  border: 1.5px solid var(--celadon-text-soft);
   border-radius: 4px;
   -webkit-appearance: none;
   appearance: none;
@@ -292,7 +296,7 @@ body {
 }
 
 #write .task-list-done {
-  color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
 }
 
 /* Tables: horizontal rules only */
@@ -307,48 +311,48 @@ body {
 #write td {
   padding: 0.55em 0.9em;
   border: 0;
-  box-shadow: inset 0 calc(-1 * var(--mist-hairline)) 0 var(--mist-border);
+  box-shadow: inset 0 calc(-1 * var(--celadon-hairline)) 0 var(--celadon-border);
 }
 
 #write thead th {
   font-weight: 600;
-  color: var(--mist-heading);
-  background: var(--mist-surface);
-  box-shadow: inset 0 calc(-1 * var(--mist-hairline)) 0 var(--mist-border-strong);
+  color: var(--celadon-heading);
+  background: var(--celadon-surface);
+  box-shadow: inset 0 calc(-1 * var(--celadon-hairline)) 0 var(--celadon-border-strong);
 }
 
 /* Alerts: > [!NOTE] and the other four, told apart by a tinted background */
 
 .md-alert-note,
 .md-alert-text-note {
-  --mist-alert: var(--mist-blue);
+  --celadon-alert: var(--celadon-blue);
 }
 
 .md-alert-tip,
 .md-alert-text-tip {
-  --mist-alert: var(--mist-green);
+  --celadon-alert: var(--celadon-green);
 }
 
 .md-alert-important,
 .md-alert-text-important {
-  --mist-alert: var(--mist-violet);
+  --celadon-alert: var(--celadon-violet);
 }
 
 .md-alert-warning,
 .md-alert-text-warning {
-  --mist-alert: var(--mist-amber);
+  --celadon-alert: var(--celadon-amber);
 }
 
 .md-alert-caution,
 .md-alert-text-caution {
-  --mist-alert: var(--mist-red);
+  --celadon-alert: var(--celadon-red);
 }
 
 #write .md-alert {
   margin: 1.1em 0;
   padding: 0.6em 1.1em;
   color: var(--text-color);
-  background: color-mix(in oklab, var(--mist-alert) 10%, transparent);
+  background: color-mix(in oklab, var(--celadon-alert) 10%, transparent);
   border: 0;
   border-radius: 8px;
 }
@@ -358,7 +362,7 @@ body {
 }
 
 #write .md-alert-text {
-  color: var(--mist-alert);
+  color: var(--celadon-alert);
 }
 
 /* Table of contents */
@@ -367,9 +371,9 @@ body {
   margin: 1.2em 0;
   padding: 0.75em 1.2em;
   font-size: 0.92rem;
-  background: var(--mist-surface);
+  background: var(--celadon-surface);
   border-radius: 8px;
-  box-shadow: inset 0 0 0 var(--mist-hairline) var(--mist-border);
+  box-shadow: inset 0 0 0 var(--celadon-hairline) var(--celadon-border);
 }
 
 #write .md-toc-content {
@@ -378,7 +382,7 @@ body {
 
 #write .md-toc-item {
   line-height: 1.9;
-  color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
 }
 
 #write .md-toc-inner {
@@ -395,14 +399,14 @@ body {
 }
 
 .md-toc-content:empty:before {
-  color: var(--mist-text-faint);
+  color: var(--celadon-text-faint);
 }
 
 /* Footnotes */
 
 .footnotes-area {
   margin-top: 3em;
-  color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
 }
 
 #write .footnote-line {
@@ -417,8 +421,8 @@ body {
   font-family: var(--monospace);
   font-size: 0.8rem;
   line-height: 1.6;
-  color: var(--mist-text-soft);
-  background: var(--mist-surface);
+  color: var(--celadon-text-soft);
+  background: var(--celadon-surface);
   border: 0;
   border-radius: 8px;
 }
@@ -432,10 +436,10 @@ body {
   font-size: 0.875rem;
   line-height: 1.65;
   color: var(--text-color);
-  background: var(--mist-surface);
+  background: var(--celadon-surface);
   border: 0;
   border-radius: 8px;
-  box-shadow: inset 0 0 0 var(--mist-hairline) var(--mist-border);
+  box-shadow: inset 0 0 0 var(--celadon-hairline) var(--celadon-border);
 }
 
 #write .md-fences.md-fences-with-lineno {
@@ -451,11 +455,11 @@ body {
 
 .CodeMirror-gutters {
   border-right: 0;
-  box-shadow: inset calc(-1 * var(--mist-hairline)) 0 0 var(--mist-border);
+  box-shadow: inset calc(-1 * var(--celadon-hairline)) 0 0 var(--celadon-border);
 }
 
 .CodeMirror-linenumber {
-  color: var(--mist-text-faint);
+  color: var(--celadon-text-faint);
 }
 
 .CodeMirror div.CodeMirror-cursor {
@@ -464,22 +468,22 @@ body {
 
 div.CodeMirror span.CodeMirror-matchingbracket {
   color: inherit;
-  background: var(--mist-accent-soft);
+  background: var(--celadon-accent-soft);
   border-radius: 2px;
 }
 
 div.CodeMirror span.CodeMirror-nonmatchingbracket {
-  color: var(--mist-red);
+  color: var(--celadon-red);
 }
 
 .code-tooltip:not(.md-hover-tip) {
-  color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
   border-radius: 6px;
-  box-shadow: 0 0 0 var(--mist-hairline) var(--mist-border-strong);
+  box-shadow: 0 0 0 var(--celadon-hairline) var(--celadon-border-strong);
 }
 
 .md-diagram-panel-error {
-  color: var(--mist-red);
+  color: var(--celadon-red);
 }
 
 /* ---------- Syntax highlighting ---------- */
@@ -492,62 +496,62 @@ div.CodeMirror span.CodeMirror-nonmatchingbracket {
 .cm-s-inner .cm-bracket,
 .cm-s-inner .cm-hr,
 .cm-s-inner.cm-hr {
-  color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
 }
 
 .cm-s-inner .cm-comment,
 .cm-s-inner.cm-comment {
-  color: var(--mist-comment);
+  color: var(--celadon-comment);
 }
 
 .cm-s-inner .cm-keyword,
 .cm-s-inner .cm-tag {
-  color: var(--mist-syn-keyword);
+  color: var(--celadon-syn-keyword);
 }
 
 .cm-s-inner .cm-string,
 .cm-s-inner .cm-quote,
 .cm-s-inner.cm-quote {
-  color: var(--mist-syn-string);
+  color: var(--celadon-syn-string);
 }
 
 .cm-s-inner .cm-string-2 {
-  color: var(--mist-syn-regex);
+  color: var(--celadon-syn-regex);
 }
 
 .cm-s-inner .cm-number,
 .cm-s-inner .cm-atom,
 .cm-s-inner.cm-atom,
 .cm-constant {
-  color: var(--mist-syn-number);
+  color: var(--celadon-syn-number);
 }
 
 .cm-s-inner .cm-def,
 .cm-s-inner .cm-header,
 .cm-s-inner.cm-header {
-  color: var(--mist-syn-function);
+  color: var(--celadon-syn-function);
 }
 
 .cm-s-inner .cm-variable-3,
 .cm-s-inner .cm-type,
 .cm-s-inner .cm-builtin {
-  color: var(--mist-syn-type);
+  color: var(--celadon-syn-type);
 }
 
 /* A JSON key carries both cm-string and cm-property; this rule has to come after cm-string to win */
 .cm-s-inner .cm-variable-2,
 .cm-s-inner .cm-property {
-  color: var(--mist-syn-property);
+  color: var(--celadon-syn-property);
 }
 
 .cm-s-inner .cm-attribute,
 .cm-s-inner .cm-qualifier,
 .cm-defined {
-  color: var(--mist-syn-attr);
+  color: var(--celadon-syn-attr);
 }
 
 .cm-s-inner .cm-meta {
-  color: var(--mist-syn-meta);
+  color: var(--celadon-syn-meta);
 }
 
 .cm-s-inner .cm-link,
@@ -556,38 +560,38 @@ div.CodeMirror span.CodeMirror-nonmatchingbracket {
 }
 
 .cm-positive {
-  color: var(--mist-green);
+  color: var(--celadon-green);
 }
 
 .cm-negative,
 .cm-error,
 .cm-invalidchar {
-  color: var(--mist-red);
+  color: var(--celadon-red);
 }
 
 /* ---------- Source mode ---------- */
 
 .cm-s-typora-default .cm-header,
 .cm-s-typora-default .cm-property {
-  color: var(--mist-syn-function);
+  color: var(--celadon-syn-function);
 }
 
 .cm-s-typora-default .cm-comment,
 .cm-s-typora-default .cm-code {
-  color: var(--mist-syn-type);
+  color: var(--celadon-syn-type);
 }
 
 .cm-s-typora-default .cm-string {
-  color: var(--mist-syn-string);
+  color: var(--celadon-syn-string);
 }
 
 .cm-s-typora-default .cm-atom,
 .cm-s-typora-default .cm-number {
-  color: var(--mist-syn-number);
+  color: var(--celadon-syn-number);
 }
 
 .cm-s-typora-default .cm-tag {
-  color: var(--mist-syn-keyword);
+  color: var(--celadon-syn-keyword);
 }
 
 .cm-s-typora-default .cm-link {
@@ -599,20 +603,20 @@ div.CodeMirror span.CodeMirror-nonmatchingbracket {
 }
 
 .cm-s-typora-default .CodeMirror-activeline-background {
-  background: var(--mist-tint);
+  background: var(--celadon-tint);
 }
 
 /* ---------- Sidebar ---------- */
 
 #typora-sidebar {
-  color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
   border: 0;
-  box-shadow: inset calc(-1 * var(--mist-hairline)) 0 0 var(--mist-border);
+  box-shadow: inset calc(-1 * var(--celadon-hairline)) 0 0 var(--celadon-border);
 }
 
 .sidebar-tabs {
   border-bottom: 0;
-  box-shadow: inset 0 calc(-1 * var(--mist-hairline)) 0 var(--mist-border);
+  box-shadow: inset 0 calc(-1 * var(--celadon-hairline)) 0 var(--celadon-border);
 }
 
 .outline-item:hover {
@@ -621,7 +625,7 @@ div.CodeMirror span.CodeMirror-nonmatchingbracket {
 
 .file-list-item {
   border-bottom: 0;
-  box-shadow: inset 0 calc(-1 * var(--mist-hairline)) 0 var(--mist-border);
+  box-shadow: inset 0 calc(-1 * var(--celadon-hairline)) 0 var(--celadon-border);
 }
 
 .file-list-item-summary {
@@ -634,25 +638,25 @@ div.CodeMirror span.CodeMirror-nonmatchingbracket {
 
 .sidebar-footer {
   border-top: 0;
-  box-shadow: inset 0 var(--mist-hairline) 0 var(--mist-border);
+  box-shadow: inset 0 var(--celadon-hairline) 0 var(--celadon-border);
 }
 
 .sidebar-bottom-btn:hover {
-  background: var(--mist-tint);
+  background: var(--celadon-tint);
 }
 
 .sidebar-bottom-btn,
 .sidebar-bottom-btn:last-child {
-  color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
   background: transparent;
 }
 
 .sidebar-bottom-btn:not(:last-child) {
-  border-bottom-color: var(--mist-border);
+  border-bottom-color: var(--celadon-border);
 }
 
 #file-library-search-input {
-  border-bottom-color: var(--mist-border);
+  border-bottom-color: var(--celadon-border);
 }
 
 #typora-sidebar-resizer:not(.dragging) .typora-sidebar-resizer-bar:hover {
@@ -669,14 +673,14 @@ div.CodeMirror span.CodeMirror-nonmatchingbracket {
 .CodeMirror-hints,
 .md-table-resize-popover {
   color: var(--text-color);
-  background-color: var(--mist-panel);
+  background-color: var(--celadon-panel);
   border: 0;
-  box-shadow: 0 0 0 var(--mist-hairline) var(--mist-border-strong), var(--mist-shadow);
+  box-shadow: 0 0 0 var(--celadon-hairline) var(--celadon-border-strong), var(--celadon-shadow);
 }
 
 .ty-tooltip {
   color: var(--text-color);
-  background: var(--mist-panel);
+  background: var(--celadon-panel);
 }
 
 #typora-quick-open-input input,
@@ -684,7 +688,7 @@ div.CodeMirror span.CodeMirror-nonmatchingbracket {
   color: var(--text-color);
   background: var(--bg-color);
   border: 0;
-  box-shadow: inset 0 0 0 var(--mist-hairline) var(--mist-border-strong);
+  box-shadow: inset 0 0 0 var(--celadon-hairline) var(--celadon-border-strong);
 }
 
 .CodeMirror-hint {
@@ -698,21 +702,21 @@ li.CodeMirror-hint-active {
 
 .btn-default {
   color: var(--text-color);
-  background: var(--mist-tint);
+  background: var(--celadon-tint);
   border-color: transparent;
 }
 
 /* Row and column picker shown when inserting a table */
 
 .md-grid-board tr[row='1'] {
-  background: var(--mist-surface);
+  background: var(--celadon-surface);
 }
 
 .md-grid-board a.md-active,
 .md-grid-board a:hover,
 .md-grid-board tr[row='1'] a.md-active,
 .md-grid-board tr[row='1'] a:hover {
-  background: var(--mist-accent-soft);
+  background: var(--celadon-accent-soft);
   border-color: var(--primary-color);
 }
 
@@ -720,7 +724,7 @@ li.CodeMirror-hint-active {
 
 #md-searchpanel {
   background: var(--bg-color);
-  box-shadow: inset 0 calc(-1 * var(--mist-hairline)) 0 var(--mist-border);
+  box-shadow: inset 0 calc(-1 * var(--celadon-hairline)) 0 var(--celadon-border);
 }
 
 .searchpanel-search-option-btn.active {
@@ -728,19 +732,19 @@ li.CodeMirror-hint-active {
 }
 
 #searchpanel-msg {
-  color: var(--mist-text-soft);
-  background: var(--mist-surface);
-  border-color: var(--mist-border);
+  color: var(--celadon-text-soft);
+  background: var(--celadon-surface);
+  border-color: var(--celadon-border);
 }
 
 .md-search-hit,
 .cm-search-hit,
 .ty-file-search-match-text {
-  background-color: var(--mist-search-hit);
+  background-color: var(--celadon-search-hit);
 }
 
 ::highlight(search-hit) {
-  background-color: var(--mist-search-hit);
+  background-color: var(--celadon-search-hit);
 }
 
 /* ---------- Windows and Linux window chrome ---------- */
@@ -748,17 +752,17 @@ li.CodeMirror-hint-active {
 .typora-node::-webkit-scrollbar-thumb,
 .typora-node ::-webkit-scrollbar-thumb,
 #typora-sidebar:hover div.sidebar-content-content::-webkit-scrollbar-thumb:horizontal {
-  background-color: var(--mist-text-blur);
+  background-color: var(--celadon-text-blur);
 }
 
 .typora-node::-webkit-scrollbar-thumb:active,
 .typora-node ::-webkit-scrollbar-thumb:active {
-  background-color: var(--mist-text-faint);
+  background-color: var(--celadon-text-faint);
 }
 
 .typora-node::-webkit-scrollbar:hover,
 .typora-node ::-webkit-scrollbar:hover {
-  background-color: var(--mist-tint);
+  background-color: var(--celadon-tint);
 }
 
 /* Title bar of the unibody window style */
@@ -767,22 +771,22 @@ li.CodeMirror-hint-active {
 #top-titlebar .title-text,
 #top-titlebar header:hover .title-text,
 .toolbar-icon.btn {
-  color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
 }
 
 #top-titlebar .toolbar-icon.btn.hover,
 #top-titlebar .toolbar-icon.btn:hover {
   color: var(--text-color);
-  background-color: var(--mist-tint);
+  background-color: var(--celadon-tint);
 }
 
 #w-full,
 #w-pin {
-  border-color: var(--mist-border-strong);
+  border-color: var(--celadon-border-strong);
 }
 
 #w-unpin {
-  background-color: var(--mist-tint);
+  background-color: var(--celadon-tint);
 }
 
 .ty-menu-btn-area:hover > span {
@@ -793,14 +797,14 @@ li.CodeMirror-hint-active {
 
 footer.ty-footer,
 .pin-outline footer.ty-footer {
-  border-top-color: var(--mist-border);
+  border-top-color: var(--celadon-border);
 }
 
 .typora-sourceview-on #toggle-sourceview-btn,
 #footer-word-count:hover,
 .ty-show-word-count #footer-word-count,
 .ty-show-spell-check #footer-spell-check {
-  background: var(--mist-tint);
+  background: var(--celadon-tint);
 }
 
 .on-focus-mode #toggle-focus-mode-btn,
@@ -824,17 +828,17 @@ footer.ty-footer,
 .ty-spell-check-panel-item.ty-active,
 .ty-spell-check-panel-item:hover {
   color: var(--text-color);
-  background-color: var(--mist-tint);
+  background-color: var(--celadon-tint);
 }
 
 .menu-style-btn.disabled,
 .menu-style-btn.disabled:hover {
-  color: var(--mist-text-faint);
+  color: var(--celadon-text-faint);
   background-color: transparent;
 }
 
 .menu-item-container a.menu-style-btn {
-  box-shadow: inset 0 0 0 var(--mist-hairline) var(--mist-border-strong);
+  box-shadow: inset 0 0 0 var(--celadon-hairline) var(--celadon-border-strong);
 }
 
 .modal-backdrop {
@@ -842,14 +846,14 @@ footer.ty-footer,
 }
 
 .modal-content {
-  background: var(--mist-panel);
+  background: var(--celadon-panel);
   border: 0;
-  box-shadow: 0 0 0 var(--mist-hairline) var(--mist-border-strong), var(--mist-shadow);
+  box-shadow: 0 0 0 var(--celadon-hairline) var(--celadon-border-strong), var(--celadon-shadow);
 }
 
 #save-error-banner {
   color: var(--text-color);
-  background: color-mix(in oklab, var(--mist-red) 16%, var(--bg-color));
+  background: color-mix(in oklab, var(--celadon-red) 16%, var(--bg-color));
   border-bottom-color: transparent;
 }
 
@@ -857,7 +861,7 @@ footer.ty-footer,
 
 #file-info-content,
 .file-info-field {
-  color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
 }
 
 .file-info-field-value {
@@ -865,40 +869,40 @@ footer.ty-footer,
 }
 
 .file-info-item-subtitle {
-  color: var(--mist-text-faint);
+  color: var(--celadon-text-faint);
 }
 
 .file-info-save-btn {
-  border-color: var(--mist-border-strong);
+  border-color: var(--celadon-border-strong);
 }
 
 .file-info-save-btn:hover {
   color: var(--text-color);
-  background-color: var(--mist-tint);
+  background-color: var(--celadon-tint);
   border-color: transparent;
 }
 
 #file-info-filename-input-ext:hover,
 #file-info-filename[data-disabled=false]:hover,
 #file-info-file-path .file-info-field-value:hover {
-  background-color: var(--mist-tint);
+  background-color: var(--celadon-tint);
 }
 
 #file-info-filename-input:focus {
-  background-color: var(--mist-tint);
-  outline-color: var(--mist-accent-line);
+  background-color: var(--celadon-tint);
+  outline-color: var(--celadon-accent-line);
 }
 
 /* File menu of the unibody window style */
 
 .megamenu-menu {
-  color: var(--mist-text-soft);
-  background-color: var(--mist-sidebar);
-  box-shadow: inset calc(-1 * var(--mist-hairline)) 0 0 var(--mist-border);
+  color: var(--celadon-text-soft);
+  background-color: var(--celadon-sidebar);
+  box-shadow: inset calc(-1 * var(--celadon-hairline)) 0 0 var(--celadon-border);
 }
 
 .megamenu-menu-header {
-  border-bottom-color: var(--mist-border);
+  border-bottom-color: var(--celadon-border);
 }
 
 .megamenu-menu-header:hover,
@@ -907,18 +911,18 @@ footer.ty-footer,
 #megamenu-menu-header-title,
 .megamenu-menu-panel h1,
 .megamenu-menu-panel h2 {
-  color: var(--mist-heading);
+  color: var(--celadon-heading);
 }
 
 #megamenu-back-btn {
-  color: var(--mist-text-soft);
-  border-color: var(--mist-text-soft);
+  color: var(--celadon-text-soft);
+  border-color: var(--celadon-text-soft);
 }
 
 .megamenu-menu-list li a.active,
 .megamenu-menu-list:not(.saved) li a:hover {
   color: var(--text-color);
-  background-color: var(--mist-tint);
+  background-color: var(--celadon-tint);
 }
 
 .megamenu-content,
@@ -928,30 +932,30 @@ footer.ty-footer,
 }
 
 #recent-file-pane .dropdown-menu {
-  background-color: var(--mist-panel);
+  background-color: var(--celadon-panel);
 }
 
 #recent-file-panel tbody tr:nth-child(2n-1) {
-  background-color: var(--mist-surface);
+  background-color: var(--celadon-surface);
 }
 
 #recent-file-panel-action-btn {
-  background-color: var(--mist-tint);
+  background-color: var(--celadon-tint);
 }
 
 .megamenu-menu-panel .btn,
 .long-btn {
   color: var(--text-color);
-  border-color: var(--mist-border-strong);
+  border-color: var(--celadon-border-strong);
 }
 
 .megamenu-menu-panel .btn:hover {
   color: var(--text-color);
-  background-color: var(--mist-tint);
+  background-color: var(--celadon-tint);
 }
 
 .theme-preview-div:hover {
-  border-color: var(--mist-accent-line);
+  border-color: var(--celadon-accent-line);
 }
 
 /* ---------- Print and PDF export ---------- */
@@ -964,6 +968,7 @@ footer.ty-footer,
   #write {
     padding-left: 0;
     padding-right: 0;
+    font-size: 1rem;
   }
 
   /* A heading stays with what follows it; a lead-in sentence stays with its list, table or code */
