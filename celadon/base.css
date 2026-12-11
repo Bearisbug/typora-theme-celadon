@@ -37,6 +37,71 @@
   src: local("Maple Mono Bold Italic"), local("MapleMono-BoldItalic"), url("fonts/MapleMono-BoldItalic.woff2") format("woff2");
 }
 
+/* Celadon Inline for inline code: Maple Mono's Basic Latin with colours built in, so that
+   brand/source/icons.py reads as three levels and git commit --amend as a command with an
+   option. Modified from Maple Mono by tools/build_inline_font.py (SIL OFL 1.1). Its colours
+   are the palette --celadon-inline, set in the two palette files */
+@font-face {
+  font-family: "Celadon Inline";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/CeladonInline-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Celadon Inline";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/CeladonInline-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Celadon Inline";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/CeladonInline-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Celadon Inline";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/CeladonInline-BoldItalic.woff2") format("woff2");
+}
+
+/* Chinese fonts have no italic, and print sets emphasis in Kai instead. The system's own Kai font
+   stands in as the italic of the Chinese range, so that emphasis is not a slanted Songti. Where
+   none is installed, Songti is slanted as before.
+   Kaiti SC is drawn smaller than Songti SC (0.82 em of ink against 0.91 em), hence size-adjust */
+@font-face {
+  font-family: "Celadon Kai SC";
+  font-style: italic;
+  font-weight: 400;
+  src: local("Kaiti SC Regular"), local("STKaitiSC-Regular"), local("STKaiti");
+  size-adjust: 108%;
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF, U+20000-2FA1F;
+}
+
+@font-face {
+  font-family: "Celadon Kai SC";
+  font-style: italic;
+  font-weight: 700;
+  src: local("Kaiti SC Bold"), local("STKaitiSC-Bold"), local("Kaiti SC Regular"), local("STKaitiSC-Regular"), local("STKaiti");
+  size-adjust: 108%;
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF, U+20000-2FA1F;
+}
+
+@font-face {
+  font-family: "Celadon Kai";
+  font-style: italic;
+  src: local("KaiTi"), local("AR PL UKai CN"), local("LXGW WenKai"), local("LXGWWenKai-Regular");
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF, U+20000-2FA1F;
+}
+
 :root {
   /* Fonts and line width: these four are the ones to change.
      Body: Times New Roman for Latin, Songti for Chinese (Songti SC on macOS, SimSun on Windows) */
@@ -101,7 +166,14 @@ body {
   font-size: 1.0625rem;
   padding: 40px 48px 120px;
   line-height: 1.75;
+  /* A thin space between Chinese and Latin letters or digits where none is typed */
+  text-autospace: normal;
   caret-color: var(--primary-color);
+}
+
+/* Code, formulas and diagrams keep their own spacing */
+#write :is(code, tt, kbd, pre, .CodeMirror, .md-comment, .md-diagram-panel, mjx-container) {
+  text-autospace: no-autospace;
 }
 
 @media screen and (max-width: 640px) {
@@ -128,6 +200,7 @@ body {
   font-weight: 600;
   line-height: 1.35;
   color: var(--celadon-heading);
+  text-wrap: balance;
 }
 
 #write h1 {
@@ -178,6 +251,12 @@ body {
   color: var(--celadon-heading);
 }
 
+#write em {
+  font-family: "Celadon Kai SC", "Celadon Kai", var(--celadon-font-body);
+  /* The enlarged Kai would make its line a pixel taller than the others */
+  line-height: 1;
+}
+
 #write del {
   color: var(--celadon-text-soft);
 }
@@ -197,11 +276,32 @@ body {
 #write tt {
   margin: 0 0.1em;
   padding: 0.15em 0.4em;
-  font-family: var(--monospace);
+  font-family: "Celadon Inline", var(--monospace);
+  font-palette: --celadon-inline;
+  /* Typora's print style sheet turns ligatures off on body, and the font's contextual rule
+     with them */
+  font-variant-ligatures: contextual;
   font-size: 0.84em;
   color: var(--celadon-code-inline);
   background: var(--celadon-tint);
   border-radius: 5px;
+}
+
+/* Chromium shapes punctuation at the start of inline code together with CJK text before it,
+   apart from the letters that follow, so ~/notes or --flag would lose their colours there.
+   A Latin letter of no size in front keeps the code in one run */
+#write code::before,
+#write tt::before {
+  content: "a";
+  content: "a" / "";
+  font-size: 0;
+}
+
+/* Focus mode greys the other paragraphs through `color`, which the colours built into Celadon
+   Inline do not follow */
+.on-focus-mode #write .md-end-block:not(.md-focus):not(.md-focus-container) :is(code, tt) {
+  font-family: var(--monospace);
+  font-variant-ligatures: none;
 }
 
 #write kbd {
@@ -232,6 +332,7 @@ body {
 }
 
 .md-comment {
+  font-variant-ligatures: none;
   color: var(--celadon-comment);
   opacity: 1;
 }
@@ -419,6 +520,7 @@ body {
   margin-bottom: 1.5em;
   padding: 0.8em 1.1em;
   font-family: var(--monospace);
+  font-variant-ligatures: none;
   font-size: 0.8rem;
   line-height: 1.6;
   color: var(--celadon-text-soft);
@@ -433,6 +535,8 @@ body {
   margin: 1.1em 0;
   padding: 0.9em 1.1em;
   font-family: var(--monospace);
+  /* Code is read character by character: >= and <!-- stay as typed */
+  font-variant-ligatures: none;
   font-size: 0.875rem;
   line-height: 1.65;
   color: var(--text-color);
@@ -451,6 +555,23 @@ body {
   padding: 0;
   background: transparent;
   box-shadow: none;
+}
+
+/* The language of a code block, in its top right corner. Typora puts the scrolling layer of the
+   code at z-index 3 with the background of the block */
+#write .md-fences[lang]:not([lang=""], .md-fences-advanced)::after {
+  content: attr(lang);
+  position: absolute;
+  z-index: 4;
+  top: 0.4em;
+  right: 0.95em;
+  font-family: var(--celadon-font-ui);
+  font-size: 0.68rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--celadon-text-faint);
+  pointer-events: none;
+  user-select: none;
 }
 
 .CodeMirror-gutters {
@@ -484,6 +605,68 @@ div.CodeMirror span.CodeMirror-nonmatchingbracket {
 
 .md-diagram-panel-error {
   color: var(--celadon-red);
+}
+
+/* A label on a line of a diagram sits on the page, not on a patch of mermaid's own colour */
+.md-diagram-panel :is(.edgeLabel, .edgeLabel p, .labelBkg) {
+  background-color: var(--bg-color) !important;
+}
+
+.md-diagram-panel .edgeLabel rect {
+  fill: var(--bg-color) !important;
+  opacity: 1 !important;
+}
+
+/* Pie charts: mermaid's own slices are close to black in its dark theme and grey in its
+   neutral one. Slices and their legend entries take the theme's hues in turn, with the page
+   colour between them */
+.md-diagram-panel .pieOuterCircle {
+  stroke: none !important;
+}
+
+.md-diagram-panel .pieCircle {
+  stroke: var(--bg-color) !important;
+  opacity: 1 !important;
+}
+
+.md-diagram-panel .slice {
+  fill: var(--bg-color) !important;
+}
+
+.md-diagram-panel .legend rect {
+  stroke: none !important;
+}
+
+.md-diagram-panel :is(.pieCircle:nth-child(8n + 1 of .pieCircle), .legend:nth-child(8n + 1 of .legend) rect) {
+  fill: var(--celadon-teal) !important;
+}
+
+.md-diagram-panel :is(.pieCircle:nth-child(8n + 2 of .pieCircle), .legend:nth-child(8n + 2 of .legend) rect) {
+  fill: var(--celadon-blue) !important;
+}
+
+.md-diagram-panel :is(.pieCircle:nth-child(8n + 3 of .pieCircle), .legend:nth-child(8n + 3 of .legend) rect) {
+  fill: var(--celadon-violet) !important;
+}
+
+.md-diagram-panel :is(.pieCircle:nth-child(8n + 4 of .pieCircle), .legend:nth-child(8n + 4 of .legend) rect) {
+  fill: var(--celadon-ochre) !important;
+}
+
+.md-diagram-panel :is(.pieCircle:nth-child(8n + 5 of .pieCircle), .legend:nth-child(8n + 5 of .legend) rect) {
+  fill: var(--celadon-green) !important;
+}
+
+.md-diagram-panel :is(.pieCircle:nth-child(8n + 6 of .pieCircle), .legend:nth-child(8n + 6 of .legend) rect) {
+  fill: var(--celadon-orange) !important;
+}
+
+.md-diagram-panel :is(.pieCircle:nth-child(8n + 7 of .pieCircle), .legend:nth-child(8n + 7 of .legend) rect) {
+  fill: var(--celadon-slate) !important;
+}
+
+.md-diagram-panel :is(.pieCircle:nth-child(8n + 8 of .pieCircle), .legend:nth-child(8n + 8 of .legend) rect) {
+  fill: var(--celadon-red) !important;
 }
 
 /* ---------- Syntax highlighting ---------- */
@@ -554,6 +737,40 @@ div.CodeMirror span.CodeMirror-nonmatchingbracket {
   color: var(--celadon-syn-meta);
 }
 
+/* Shell: Typora's mode marks a short list of commands as builtin, options as attribute and
+   variables as def. They take the colours the same parts have in inline code */
+.md-fences:is([lang="bash" i], [lang="sh" i], [lang="shell" i], [lang="zsh" i]) .cm-builtin {
+  color: var(--celadon-syn-function);
+}
+
+.md-fences:is([lang="bash" i], [lang="sh" i], [lang="shell" i], [lang="zsh" i]) .cm-attribute {
+  color: var(--celadon-syn-option);
+}
+
+.md-fences:is([lang="bash" i], [lang="sh" i], [lang="shell" i], [lang="zsh" i]) .cm-def {
+  color: var(--celadon-syn-property);
+}
+
+/* What the mode leaves plain is set in Celadon Inline, which knows more commands and colours
+   pipes and paths; the words the mode has coloured stay in Maple Mono */
+.md-fences:is([lang="bash" i], [lang="sh" i], [lang="shell" i], [lang="zsh" i]) .CodeMirror-line > span {
+  font-family: "Celadon Inline", var(--monospace);
+  font-palette: --celadon-inline;
+  font-variant-ligatures: contextual;
+}
+
+.md-fences:is([lang="bash" i], [lang="sh" i], [lang="shell" i], [lang="zsh" i]) .CodeMirror-line > span > span {
+  font-family: var(--monospace);
+  font-variant-ligatures: none;
+}
+
+/* Focus mode greys the other blocks, and the other lines of this one, through `color` */
+.on-focus-mode .CodeMirror.cm-s-inner:not(.CodeMirror-focused) *,
+.on-focus-mode .md-fences.md-focus .CodeMirror-code > :not(.CodeMirror-activeline) * {
+  font-family: var(--monospace);
+  font-variant-ligatures: none;
+}
+
 .cm-s-inner .cm-link,
 .cm-s-inner.cm-link {
   color: var(--primary-color);
@@ -570,6 +787,10 @@ div.CodeMirror span.CodeMirror-nonmatchingbracket {
 }
 
 /* ---------- Source mode ---------- */
+
+#typora-source .CodeMirror {
+  font-variant-ligatures: none;
+}
 
 .cm-s-typora-default .cm-header,
 .cm-s-typora-default .cm-property {
@@ -1021,6 +1242,19 @@ footer.ty-footer,
   #write td a,
   #write td code {
     overflow-wrap: break-word;
+  }
+
+  /* WebKit writes the text layer of a PDF from the font's character map, where the coloured
+     copies in Celadon Inline have no entry: a command would print in colour but could not be
+     found or copied. Inline code and shell code blocks print in Maple Mono there, without
+     its ligatures, which have no entry either. Only WebKit knows -apple-system-body */
+  @supports (font: -apple-system-body) {
+    #write code,
+    #write tt,
+    #write .md-fences .CodeMirror-line > span {
+      font-family: var(--monospace);
+      font-variant-ligatures: none;
+    }
   }
 
   /* A footnote's back-link is of no use on paper */

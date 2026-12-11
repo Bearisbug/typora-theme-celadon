@@ -1,0 +1,7 @@
+/*
+ * Celadon Numbered: Celadon with numbered headings. Colors are in celadon.css, the numbers in
+ * celadon/numbered.css.
+ * https://github.com/Bearisbug/typora-theme-celadon (MIT License)
+ */
+@import "celadon.css";
+@import "celadon/numbered.css";

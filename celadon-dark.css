@@ -56,5 +56,15 @@
   --celadon-syn-type: var(--celadon-ochre);
   --celadon-syn-property: var(--celadon-slate);
   --celadon-syn-attr: var(--celadon-ochre);
+  --celadon-syn-option: var(--celadon-violet);
   --celadon-syn-meta: var(--celadon-ochre);
+}
+
+/* Inline code: the colours of the Celadon Inline font, which cannot read the variables above.
+   0 punctuation and path separators (comment), 1 to 3 the path levels after the first (ochre,
+   green, blue), 4 commands (function), 5 options, 6 strings, 7 variables (property).
+   Plain inline code and the first path level keep --celadon-code-inline */
+@font-palette-values --celadon-inline {
+  font-family: "Celadon Inline";
+  override-colors: 0 #83868e, 1 #d6c390, 2 #94cda7, 3 #98c2f0, 4 #98c2f0, 5 #c6b2ed, 6 #86cec1, 7 #aab9ce;
 }

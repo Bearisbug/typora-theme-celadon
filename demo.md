@@ -7,7 +7,7 @@ tags: [typora, theme, markdown, typography]
 
 Celadon is a **calm** theme for *long-form writing* and technical notes in [Typora](https://typora.io). It replaces ~~heavy chrome~~ with ==subtle contrast==, keeps `inline_code` legible alongside prose, supports keyboard hints like <kbd>⌘</kbd> + <kbd>K</kbd>, and leaves room for footnotes[^1].
 
-这套主题兼顾中文与英文混排，正文行宽默认设为 860px，导出 PDF 时基准字号为 14px。段落里夹入 `OKLCH` 色彩空间、版本号 7.9 或路径 `celadon/base.css` 时，字重和基线都能自然对齐，不依赖多余装饰。
+这套主题兼顾中文与英文混排，正文行宽默认设为 860px，导出 PDF 时基准字号为 14px。段落里夹入 `OKLCH` 色彩空间、版本号 7.9 或路径 `celadon/base.css` 时，字重和基线都能*自然对齐*，不依赖多余装饰。行内命令如 `git commit --amend` 按命令和选项上色。
 
 [toc]
 

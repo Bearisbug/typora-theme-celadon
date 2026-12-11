@@ -1,0 +1,7 @@
+/*
+ * Celadon Dark Numbered: Celadon Dark with numbered headings. Colors are in celadon-dark.css, the numbers in
+ * celadon/numbered.css.
+ * https://github.com/Bearisbug/typora-theme-celadon (MIT License)
+ */
+@import "celadon-dark.css";
+@import "celadon/numbered.css";

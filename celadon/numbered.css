@@ -1,0 +1,123 @@
+/*
+ * Numbers for headings: 1, 1.1 and 1.1.1 on the second to fourth level, in the text, in [toc]
+ * and in the outline sidebar. The first level is the title of the document and has no number.
+ * Loaded by celadon-numbered.css and celadon-dark-numbered.css.
+ */
+
+/* The counters of headings and of [toc] entries are reset on the headings and the entries
+   themselves, never on their parent: a counter of the parent hides the one a sibling has reset
+   from the siblings after it, and the second section would go on at 2.3 */
+
+/* ---------- Text ---------- */
+
+#write > h1 {
+  counter-reset: celadon-h2 celadon-h3 celadon-h4;
+}
+
+#write > h2 {
+  counter-reset: celadon-h3 celadon-h4;
+  counter-increment: celadon-h2;
+}
+
+#write > h3 {
+  counter-reset: celadon-h4;
+  counter-increment: celadon-h3;
+}
+
+#write > h4 {
+  counter-increment: celadon-h4;
+}
+
+#write > h2::before {
+  content: counter(celadon-h2) "\2002";
+}
+
+#write > h3::before {
+  content: counter(celadon-h2) "." counter(celadon-h3) "\2002";
+}
+
+#write > h4::before {
+  content: counter(celadon-h2) "." counter(celadon-h3) "." counter(celadon-h4) "\2002";
+}
+
+#write > :is(h2, h3, h4)::before {
+  color: var(--celadon-text-soft);
+}
+
+/* Typora shows the level of a focused heading as a small tag in this pseudo-element. The
+   number takes its place and keeps the look of the heading */
+#write > :is(h3, h4).md-focus::before {
+  position: static;
+  float: none;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  vertical-align: baseline;
+  border: 0;
+  border-radius: 0;
+}
+
+/* ---------- [toc] ---------- */
+
+#write .md-toc-h1 {
+  counter-reset: celadon-toc-h2 celadon-toc-h3 celadon-toc-h4;
+}
+
+#write .md-toc-h2 {
+  counter-reset: celadon-toc-h3 celadon-toc-h4;
+  counter-increment: celadon-toc-h2;
+}
+
+#write .md-toc-h3 {
+  counter-reset: celadon-toc-h4;
+  counter-increment: celadon-toc-h3;
+}
+
+#write .md-toc-h4 {
+  counter-increment: celadon-toc-h4;
+}
+
+#write .md-toc-h2 .md-toc-inner::before {
+  content: counter(celadon-toc-h2) "\2002";
+}
+
+#write .md-toc-h3 .md-toc-inner::before {
+  content: counter(celadon-toc-h2) "." counter(celadon-toc-h3) "\2002";
+}
+
+#write .md-toc-h4 .md-toc-inner::before {
+  content: counter(celadon-toc-h2) "." counter(celadon-toc-h3) "." counter(celadon-toc-h4) "\2002";
+}
+
+/* ---------- Outline sidebar ---------- */
+
+.outline-content,
+.outline-h1 {
+  counter-reset: celadon-outline-h2 celadon-outline-h3 celadon-outline-h4;
+}
+
+.outline-h2 {
+  counter-reset: celadon-outline-h3 celadon-outline-h4;
+  counter-increment: celadon-outline-h2;
+}
+
+.outline-h3 {
+  counter-reset: celadon-outline-h4;
+  counter-increment: celadon-outline-h3;
+}
+
+.outline-h4 {
+  counter-increment: celadon-outline-h4;
+}
+
+.outline-h2 > .outline-item > .outline-label::before {
+  content: counter(celadon-outline-h2) "\2002";
+}
+
+.outline-h3 > .outline-item > .outline-label::before {
+  content: counter(celadon-outline-h2) "." counter(celadon-outline-h3) "\2002";
+}
+
+.outline-h4 > .outline-item > .outline-label::before {
+  content: counter(celadon-outline-h2) "." counter(celadon-outline-h3) "." counter(celadon-outline-h4) "\2002";
+}

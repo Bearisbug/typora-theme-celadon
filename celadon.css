@@ -7,6 +7,7 @@
 
 :root {
   color-scheme: light;
+  --mermaid-theme: neutral;
 
   /* Page and text */
   --bg-color: #f6f7f6;
@@ -53,5 +54,15 @@
   --celadon-syn-type: var(--celadon-teal);
   --celadon-syn-property: var(--celadon-slate);
   --celadon-syn-attr: var(--celadon-ochre);
+  --celadon-syn-option: var(--celadon-violet);
   --celadon-syn-meta: var(--celadon-violet);
+}
+
+/* Inline code: the colours of the Celadon Inline font, which cannot read the variables above.
+   0 punctuation and path separators (comment), 1 to 3 the path levels after the first (ochre,
+   green, blue), 4 commands (function), 5 options, 6 strings, 7 variables (property).
+   Plain inline code and the first path level keep --celadon-code-inline */
+@font-palette-values --celadon-inline {
+  font-family: "Celadon Inline";
+  override-colors: 0 #656d69, 1 #7f5d0e, 2 #48702a, 3 #2b68a6, 4 #2b68a6, 5 #765a8f, 6 #48702a, 7 #476584;
 }
