@@ -4,6 +4,8 @@
 
 一套浅色与深色双版本的 Typora 主题：灰白纸面，青瓷色的强调色，正文用 Times New Roman 配宋体，语法高亮不刺眼。
 
+![Celadon：浅色与深色双版本的 Typora 主题](screenshots/cover.png)
+
 ![Celadon](screenshots/light.png)
 
 ![Celadon：提示块与代码](screenshots/light-code.png)

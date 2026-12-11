@@ -4,6 +4,8 @@
 
 A calm Typora theme in light and dark: gray-white paper, a celadon-green accent, Times New Roman and Songti for body text, and restrained syntax highlighting.
 
+![Celadon, a Typora theme in light and dark](screenshots/cover.png)
+
 ![Celadon](screenshots/light.png)
 
 ![Celadon, alerts and code](screenshots/light-code.png)
